@@ -9,7 +9,7 @@
   </parent>
 
   <artifactId>gbif-eml-validation</artifactId>
-  <version>1.0.1-SNAPSHOT</version>
+  <version>1.0.1</version>
   <packaging>jar</packaging>
 
   <name>GBIF EML validation</name>
@@ -24,7 +24,7 @@
     <connection>scm:git:git@github.com:gbif/gbif-eml-validation.git</connection>
     <url>https://github.com/gbif/gbif-eml-validation</url>
     <developerConnection>scm:git:git@github.com:gbif/gbif-eml-validation.git</developerConnection>
-    <tag>HEAD</tag>
+    <tag>gbif-eml-validation-1.0.1</tag>
   </scm>
 
   <distributionManagement>
