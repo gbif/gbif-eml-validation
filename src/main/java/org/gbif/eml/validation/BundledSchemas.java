@@ -44,7 +44,9 @@ final class BundledSchemas {
   private static Schema load(EmlSchema emlSchema) {
     URL url = resource(emlSchema.resourcePath());
     try {
-      SchemaFactory factory = SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI);
+      // The JDK's own W3C XML Schema implementation, as for parsing (see EmlValidator.parse): its
+      // validators support the access restrictions set here and in EmlValidator.validateAgainst.
+      SchemaFactory factory = SchemaFactory.newDefaultInstance();
       factory.setFeature(XMLConstants.FEATURE_SECURE_PROCESSING, true);
       // Relative imports are file: or jar: URLs; http(s) is never allowed.
       factory.setProperty(XMLConstants.ACCESS_EXTERNAL_SCHEMA, "file,jar");

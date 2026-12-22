@@ -14,6 +14,9 @@ import java.nio.file.Path;
 import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
+import javax.xml.XMLConstants;
+import javax.xml.parsers.DocumentBuilderFactory;
+import javax.xml.validation.SchemaFactory;
 import org.gbif.eml.validation.EmlIssue.Severity;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
@@ -26,6 +29,22 @@ class EmlValidatorTest {
       EmlValidator.builder().qualityRules(false).build();
 
   private static final String EML_2_2_0_NS = "https://eml.ecoinformatics.org/eml-2.2.0";
+
+  /**
+   * Every test here runs with Apache Xerces as the JAXP default (a test dependency), as in pipelines'
+   * archive validator. Xerces does not support the access restrictions the validator sets, so this
+   * proves the validator uses the JDK's own implementation and stays as strict.
+   */
+  @Test
+  void testsRunWithXercesAsTheJaxpDefault() {
+    assertTrue(
+        DocumentBuilderFactory.newInstance().getClass().getName().startsWith("org.apache.xerces."));
+    assertTrue(
+        SchemaFactory.newInstance(XMLConstants.W3C_XML_SCHEMA_NS_URI)
+            .getClass()
+            .getName()
+            .startsWith("org.apache.xerces."));
+  }
 
   @ParameterizedTest
   @EnumSource(EmlSchema.class)

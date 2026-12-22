@@ -88,7 +88,9 @@ public final class EmlValidator {
       return null;
     }
     try {
-      DocumentBuilderFactory dbf = DocumentBuilderFactory.newInstance();
+      // The JDK's own parser, not whatever JAXP implementation is on the classpath: an older one
+      // (Apache Xerces, in pipelines) rejects the secure-processing properties set below.
+      DocumentBuilderFactory dbf = DocumentBuilderFactory.newDefaultInstance();
       dbf.setNamespaceAware(true);
       dbf.setValidating(false);
       dbf.setXIncludeAware(false);

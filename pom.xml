@@ -47,6 +47,8 @@
     <gbif-metadata-profile.version>3.1</gbif-metadata-profile.version>
     <slf4j.version>2.0.17</slf4j.version>
     <junit-jupiter.version>5.11.4</junit-jupiter.version>
+    <!-- The Xerces pipelines' archive validator has on its classpath. -->
+    <xercesImpl.version>2.12.2</xercesImpl.version>
   </properties>
 
   <repositories>
@@ -80,6 +82,14 @@
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <version>${junit-jupiter.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <!-- Makes Apache Xerces the JAXP default in the tests, as in pipelines' archive validator: the
+         validator must work, and stay as strict, whatever XML implementation is on the classpath. -->
+    <dependency>
+      <groupId>xerces</groupId>
+      <artifactId>xercesImpl</artifactId>
+      <version>${xercesImpl.version}</version>
       <scope>test</scope>
     </dependency>
     <dependency>
